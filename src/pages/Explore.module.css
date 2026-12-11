@@ -1,23 +1,14 @@
-.list {
+.summary {
+  margin-bottom: var(--space-6);
+  color: var(--color-text-muted);
+}
+
+/* Grilla adaptable: entran tantas columnas de al menos 220px como permita el ancho. */
+.grid {
   display: grid;
-  gap: var(--space-3);
-  max-width: 480px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.item {
-  display: block;
-  padding: var(--space-4) var(--space-6);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  font-weight: var(--font-weight-semibold);
-  transition: border-color var(--transition-base);
-}
-
-.item:hover {
-  border-color: var(--color-primary);
-  text-decoration: none;
 }
