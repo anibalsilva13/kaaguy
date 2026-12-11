@@ -1,0 +1,14 @@
+.header {
+  margin-bottom: var(--space-8);
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+}
+
+.description {
+  max-width: 640px;
+  margin-top: var(--space-2);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}

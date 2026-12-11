@@ -52,6 +52,32 @@ textarea {
   font: inherit;
 }
 
+/* Contenedor reutilizable: centra el contenido y limita su ancho máximo. */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+/* Botón principal reutilizable: sirve tanto para <button> como para enlaces. */
+.button {
+  display: inline-block;
+  padding: var(--space-3) var(--space-6);
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+}
+
+.button:hover {
+  background-color: var(--color-primary-dark);
+  text-decoration: none;
+}
+
 /* Borde visible solo para quien navega con el teclado (accesibilidad). */
 :focus-visible {
   outline: 3px solid var(--color-accent);

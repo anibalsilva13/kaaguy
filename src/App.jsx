@@ -1,12 +1,11 @@
-import styles from './App.module.css';
+import { BrowserRouter } from 'react-router-dom';
+import AppRoutes from './routes/AppRoutes.jsx';
 
 function App() {
   return (
-    <main className={styles.app}>
-      <p className={styles.badge}>Proyecto en construcción</p>
-      <h1 className={styles.title}>Ka'aguy</h1>
-      <p className={styles.subtitle}>Biodiversidad del Paraguay</p>
-    </main>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   );
 }
 
