@@ -1,0 +1,40 @@
+.footer {
+  background-color: var(--color-primary-dark);
+  color: var(--color-primary-light);
+}
+
+.content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-block: var(--space-12) var(--space-8);
+}
+
+.brand {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-surface);
+}
+
+.description {
+  max-width: 420px;
+  margin-top: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.credits {
+  font-size: var(--font-size-sm);
+}
+
+.credits a {
+  color: var(--color-surface);
+  text-decoration: underline;
+}
+
+.copyright {
+  padding-block: var(--space-4);
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  font-size: var(--font-size-sm);
+}

@@ -1,0 +1,21 @@
+.notFound {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-12);
+  text-align: center;
+}
+
+.code {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.text {
+  max-width: 420px;
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+}
