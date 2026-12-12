@@ -10,5 +10,3 @@ Aplicación web para explorar la fauna y la flora del Paraguay con datos reales 
 - [React Router 7](https://reactrouter.com/)
 - CSS Modules
 - ESLint + Prettier
-
-## Requisitos
