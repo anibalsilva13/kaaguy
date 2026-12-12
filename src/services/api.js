@@ -5,65 +5,39 @@ const BASE_URL = 'https://api.inaturalist.org/v1';
 // 7254 es el identificador de Paraguay en iNaturalist.
 const PARAGUAY_ID = 7254;
 
-// Filtros comunes: registros de Paraguay, nombres en español y solo observaciones verificadas.
-const PARAGUAY_FILTERS = {
-  place_id: PARAGUAY_ID,
-  preferred_place_id: PARAGUAY_ID,
-  locale: 'es',
-  quality_grade: 'research',
-};
-
-// Arma una URL completa. URLSearchParams codifica los caracteres especiales (tildes, ñ, espacios)
-// y aquí se descartan los parámetros vacíos para no enviarlos a la API.
-function buildUrl(path, params) {
-  const searchParams = new URLSearchParams();
-
-  Object.entries(params).forEach(([key, value]) => {
-    if (value !== undefined && value !== '') {
-      searchParams.set(key, value);
-    }
-  });
-
-  return `${BASE_URL}${path}?${searchParams}`;
-}
+// Filtros que repiten casi todas las peticiones: especies de Paraguay,
+// nombres en español y solo observaciones verificadas por la comunidad.
+const PARAGUAY_FILTERS = `place_id=${PARAGUAY_ID}&preferred_place_id=${PARAGUAY_ID}&locale=es&quality_grade=research`;
 
 export const endpoints = {
   // Especies observadas en Paraguay, de la más observada a la menos observada.
-  // Se puede filtrar por grupo (iconicTaxon) y buscar por nombre común o científico (query).
-  speciesList: ({ iconicTaxon, query, perPage = 24 } = {}) =>
-    buildUrl('/observations/species_counts', {
-      ...PARAGUAY_FILTERS,
-      iconic_taxa: iconicTaxon,
-      taxon_name: query,
-      per_page: perPage,
-    }),
+  // Si se indica, filtra por grupo (iconicTaxon) o busca por nombre (query).
+  speciesList: ({ iconicTaxon, query, perPage = 24 } = {}) => {
+    let url = `${BASE_URL}/observations/species_counts?${PARAGUAY_FILTERS}&per_page=${perPage}`;
+
+    if (iconicTaxon) {
+      url += `&iconic_taxa=${iconicTaxon}`;
+    }
+
+    if (query) {
+      // encodeURIComponent adapta el texto para usarlo en una URL: "tucán" pasa a ser "tuc%C3%A1n".
+      url += `&taxon_name=${encodeURIComponent(query)}`;
+    }
+
+    return url;
+  },
 
   // Ficha completa de una especie: fotos, descripción, clasificación y estado de conservación.
-  speciesDetail: (id) =>
-    buildUrl(`/taxa/${encodeURIComponent(id)}`, { locale: 'es', preferred_place_id: PARAGUAY_ID }),
+  speciesDetail: (id) => `${BASE_URL}/taxa/${id}?locale=es&preferred_place_id=${PARAGUAY_ID}`,
 
-  // Cantidad de observaciones verificadas de una especie en Paraguay.
-  // per_page: 0 pide solo el total, sin la lista de observaciones.
+  // Cantidad de registros de una especie en Paraguay. per_page=0 pide solo el total.
   paraguayObservations: (id) =>
-    buildUrl('/observations', {
-      taxon_id: id,
-      place_id: PARAGUAY_ID,
-      quality_grade: 'research',
-      per_page: 0,
-    }),
+    `${BASE_URL}/observations?taxon_id=${id}&place_id=${PARAGUAY_ID}&quality_grade=research&per_page=0`,
 
   // Cantidad de especies de cada grupo en Paraguay, todo en una sola petición.
   groupCounts: () =>
-    buildUrl('/observations/iconic_taxa_species_counts', {
-      place_id: PARAGUAY_ID,
-      quality_grade: 'research',
-    }),
+    `${BASE_URL}/observations/iconic_taxa_species_counts?place_id=${PARAGUAY_ID}&quality_grade=research`,
 };
-
-// Convierte la lista de conteos en un objeto fácil de consultar: { Aves: 570, Mammalia: 96, … }.
-export function toGroupCounts(results) {
-  return Object.fromEntries(results.map(({ taxon, count }) => [taxon.name, count]));
-}
 
 // Solo usamos fotos con licencia libre (Creative Commons). Las que tienen
 // "todos los derechos reservados" llegan sin license_code y no se pueden reutilizar.
@@ -71,11 +45,10 @@ function hasFreeLicense(photo) {
   return Boolean(photo?.license_code);
 }
 
-// Convierte HTML en texto plano sin ejecutarlo: DOMParser arma un documento aparte
-// y solo leemos su texto. Es más seguro que insertar HTML de otro sitio en la página.
-function htmlToText(html) {
-  if (!html) return '';
-  return new DOMParser().parseFromString(html, 'text/html').body.textContent.trim();
+// La descripción llega con etiquetas HTML (por ejemplo, <b>jaguar</b>).
+// Esta expresión borra todo lo que está entre < y >, y deja solo el texto.
+function removeHtmlTags(text) {
+  return text ? text.replace(/<[^>]+>/g, '').trim() : '';
 }
 
 // Niveles de la clasificación que mostramos en la ficha, de mayor a menor.
@@ -102,32 +75,39 @@ export function toSpeciesSummary({ count, taxon }) {
 
 // Convierte la ficha de la API en un objeto simple para la página de detalle.
 export function toSpeciesDetail(taxon) {
-  const photos = (taxon.taxon_photos ?? [])
-    .map(({ photo }) => photo)
-    .filter(hasFreeLicense)
-    .map((photo) => ({
-      id: photo.id,
-      url: photo.large_url ?? photo.medium_url,
-      thumbnailUrl: photo.small_url ?? photo.square_url,
-      credit: photo.attribution,
-    }));
+  // Fotos: recorremos todas y guardamos solo las que tienen licencia libre.
+  const photos = [];
+  for (const item of taxon.taxon_photos ?? []) {
+    const photo = item.photo;
+    if (hasFreeLicense(photo)) {
+      photos.push({
+        id: photo.id,
+        url: photo.large_url,
+        thumbnailUrl: photo.small_url,
+        credit: photo.attribution,
+      });
+    }
+  }
 
-  const classification = CLASSIFICATION_RANKS.map(({ rank, label }) => {
-    const ancestor = taxon.ancestors?.find((item) => item.rank === rank);
-    if (!ancestor) return null;
-    return {
-      label,
-      commonName: ancestor.preferred_common_name ?? null,
-      scientificName: ancestor.name,
-    };
-  }).filter(Boolean);
+  // Clasificación: buscamos cada nivel (reino, clase…) entre los "ancestros" de la especie.
+  const classification = [];
+  for (const level of CLASSIFICATION_RANKS) {
+    const ancestor = taxon.ancestors?.find((item) => item.rank === level.rank);
+    if (ancestor) {
+      classification.push({
+        label: level.label,
+        commonName: ancestor.preferred_common_name ?? null,
+        scientificName: ancestor.name,
+      });
+    }
+  }
 
   return {
     id: taxon.id,
     commonName: taxon.preferred_common_name ?? taxon.name,
     scientificName: taxon.name,
     iconicTaxon: taxon.iconic_taxon_name,
-    description: htmlToText(taxon.wikipedia_summary),
+    description: removeHtmlTags(taxon.wikipedia_summary),
     conservationStatus: taxon.conservation_status?.status ?? null,
     worldObservations: taxon.observations_count,
     photos,

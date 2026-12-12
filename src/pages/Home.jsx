@@ -1,11 +1,11 @@
-import { Link, createSearchParams, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import SearchBar from '../components/SearchBar.jsx';
 import SpeciesGrid from '../components/SpeciesGrid.jsx';
 import Loader from '../components/Loader.jsx';
 import StatusMessage from '../components/StatusMessage.jsx';
 import { useFetch } from '../hooks/useFetch.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
-import { endpoints, toGroupCounts, toSpeciesDetail, toSpeciesSummary } from '../services/api.js';
+import { endpoints, toSpeciesDetail, toSpeciesSummary } from '../services/api.js';
 import { SPECIES_GROUPS } from '../services/speciesGroups.js';
 import { getConservationLabel } from '../services/conservationStatus.js';
 import styles from './Home.module.css';
@@ -25,15 +25,17 @@ function Home() {
   const emblemTaxon = emblem.data?.results?.[0];
   const emblemSpecies = emblemTaxon ? toSpeciesDetail(emblemTaxon) : null;
   const emblemPhoto = emblemSpecies?.photos[0];
-  const groupCounts = counts.data ? toGroupCounts(counts.data.results) : {};
   const totalSpecies = featured.data?.total_results;
+
+  // Busca en la respuesta de la API cuántas especies tiene un grupo (por ejemplo, "Aves").
+  function getGroupCount(iconicTaxon) {
+    const result = counts.data?.results.find((item) => item.taxon.name === iconicTaxon);
+    return result ? result.count : null;
+  }
 
   // Al buscar desde la portada, lleva a Explorar con la búsqueda en la URL.
   function handleSearch(text) {
-    navigate({
-      pathname: '/explorar',
-      search: text ? createSearchParams({ q: text }).toString() : '',
-    });
+    navigate(text ? `/explorar?q=${encodeURIComponent(text)}` : '/explorar');
   }
 
   function renderFeatured() {
@@ -107,18 +109,20 @@ function Home() {
           </div>
         </div>
         <ul className={styles.groups}>
-          {SPECIES_GROUPS.map((group) => (
-            <li key={group.slug}>
-              <Link to={`/explorar?grupo=${group.slug}`} className={styles.groupLink}>
-                <span className={styles.groupName}>{group.label}</span>
-                <span className={styles.groupCount}>
-                  {groupCounts[group.iconicTaxon]
-                    ? `${groupCounts[group.iconicTaxon].toLocaleString('es-PY')} especies`
-                    : 'Ver especies'}
-                </span>
-              </Link>
-            </li>
-          ))}
+          {SPECIES_GROUPS.map((group) => {
+            const count = getGroupCount(group.iconicTaxon);
+
+            return (
+              <li key={group.slug}>
+                <Link to={`/explorar?grupo=${group.slug}`} className={styles.groupLink}>
+                  <span className={styles.groupName}>{group.label}</span>
+                  <span className={styles.groupCount}>
+                    {count ? `${count.toLocaleString('es-PY')} especies` : 'Ver especies'}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </section>
 

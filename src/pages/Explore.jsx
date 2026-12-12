@@ -24,12 +24,22 @@ function Explore() {
     endpoints.speciesList({ iconicTaxon: group?.iconicTaxon, query }),
   );
 
-  // Actualiza la URL. Si un filtro no se pasa, conserva su valor actual.
-  function updateFilters({ grupo = group?.slug ?? '', q = query }) {
+  // Guarda en la URL el grupo y la búsqueda. Los valores vacíos no se agregan.
+  function saveFilters(groupSlug, searchText) {
     const params = {};
-    if (grupo) params.grupo = grupo;
-    if (q) params.q = q;
+    if (groupSlug) params.grupo = groupSlug;
+    if (searchText) params.q = searchText;
     setSearchParams(params);
+  }
+
+  // Al elegir un grupo se conserva la búsqueda actual.
+  function handleGroupSelect(slug) {
+    saveFilters(slug, query);
+  }
+
+  // Al buscar se conserva el grupo actual.
+  function handleSearch(text) {
+    saveFilters(group?.slug, text);
   }
 
   function renderContent() {
@@ -93,12 +103,9 @@ function Explore() {
           key={query}
           initialValue={query}
           placeholder="Busca por nombre: carpincho, tucán, lapacho…"
-          onSearch={(text) => updateFilters({ q: text })}
+          onSearch={handleSearch}
         />
-        <GroupFilter
-          selectedSlug={group?.slug ?? ''}
-          onSelect={(slug) => updateFilters({ grupo: slug })}
-        />
+        <GroupFilter selectedSlug={group?.slug ?? ''} onSelect={handleGroupSelect} />
       </div>
 
       {renderContent()}
