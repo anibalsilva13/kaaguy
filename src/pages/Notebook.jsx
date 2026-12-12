@@ -1,6 +1,9 @@
 import PageHeader from '../components/PageHeader.jsx';
+import { usePageTitle } from '../hooks/usePageTitle.js';
 
 function Notebook() {
+  usePageTitle('Mi libreta');
+
   return (
     <PageHeader
       title="Mi libreta"

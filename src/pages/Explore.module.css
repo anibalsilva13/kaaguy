@@ -1,14 +1,13 @@
+/* minmax(0, 1fr) permite que la columna se achique en pantallas chicas.
+   Sin esto, el buscador no baja de su ancho natural y se sale por la derecha. */
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
 .summary {
   margin-bottom: var(--space-6);
   color: var(--color-text-muted);
-}
-
-/* Grilla adaptable: entran tantas columnas de al menos 220px como permita el ancho. */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: var(--space-6);
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }

@@ -1,12 +1,21 @@
+/* Portada: una columna en celulares; texto y foto lado a lado en pantallas anchas. */
 .hero {
   display: grid;
-  justify-items: center;
-  gap: var(--space-4);
-  padding-block: var(--space-12);
-  text-align: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: center;
+  padding-bottom: var(--space-12);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: var(--space-12);
+  }
 }
 
 .badge {
+  display: inline-block;
   padding: var(--space-1) var(--space-4);
   border-radius: var(--radius-full);
   background-color: var(--color-primary-light);
@@ -16,12 +25,137 @@
 }
 
 .title {
+  margin-top: var(--space-4);
   font-size: var(--font-size-display);
+}
+
+.title em {
+  font-style: italic;
+  color: var(--color-accent);
 }
 
 .subtitle {
   max-width: 560px;
-  margin-bottom: var(--space-4);
+  margin-block: var(--space-4) var(--space-6);
   font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}
+
+/* Foto de la especie emblemática con una tarjeta superpuesta. */
+.emblem {
+  margin: 0;
+}
+
+.emblemFrame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-primary-light);
+  box-shadow: var(--shadow-md);
+}
+
+.emblemPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.emblemCard {
+  position: absolute;
+  bottom: var(--space-4);
+  left: var(--space-4);
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+}
+
+.emblemCard:hover {
+  text-decoration: none;
+}
+
+.emblemLabel,
+.emblemStatus {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.emblemCredit {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Secciones de la portada */
+.section {
+  padding-block: var(--space-8);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.sectionHeader h2 {
+  font-size: var(--font-size-2xl);
+}
+
+.sectionHeader p {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+.seeAll {
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+/* Grilla de grupos: tantas columnas de al menos 140px como entren (dos en celulares). */
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.groupLink {
+  display: grid;
+  gap: var(--space-1);
+  height: 100%;
+  padding: var(--space-6) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  transition:
+    border-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.groupLink:hover {
+  border-color: var(--color-primary);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.groupName {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary-dark);
+}
+
+.groupCount {
+  font-size: var(--font-size-sm);
   color: var(--color-text-muted);
 }
