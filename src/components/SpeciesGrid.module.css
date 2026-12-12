@@ -1,0 +1,9 @@
+/* Grilla adaptable: entran tantas columnas de al menos 220px como permita el ancho. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

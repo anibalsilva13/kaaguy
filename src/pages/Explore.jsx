@@ -4,13 +4,16 @@ import SearchBar from '../components/SearchBar.jsx';
 import GroupFilter from '../components/GroupFilter.jsx';
 import Loader from '../components/Loader.jsx';
 import StatusMessage from '../components/StatusMessage.jsx';
-import SpeciesCard from '../components/SpeciesCard.jsx';
+import SpeciesGrid from '../components/SpeciesGrid.jsx';
 import { useFetch } from '../hooks/useFetch.js';
+import { usePageTitle } from '../hooks/usePageTitle.js';
 import { endpoints, toSpeciesSummary } from '../services/api.js';
 import { findGroupBySlug } from '../services/speciesGroups.js';
 import styles from './Explore.module.css';
 
 function Explore() {
+  usePageTitle('Explorar');
+
   // Los filtros viven en la URL (/explorar?grupo=aves&q=loro): así se pueden compartir
   // y el botón "Atrás" del navegador funciona.
   const [searchParams, setSearchParams] = useSearchParams();
@@ -72,13 +75,7 @@ function Explore() {
     return (
       <>
         <p className={styles.summary}>{summary}</p>
-        <ul className={styles.grid}>
-          {speciesList.map((species) => (
-            <li key={species.id}>
-              <SpeciesCard species={species} />
-            </li>
-          ))}
-        </ul>
+        <SpeciesGrid speciesList={speciesList} />
       </>
     );
   }

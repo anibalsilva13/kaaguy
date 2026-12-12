@@ -51,7 +51,19 @@ export const endpoints = {
       quality_grade: 'research',
       per_page: 0,
     }),
+
+  // Cantidad de especies de cada grupo en Paraguay, todo en una sola petición.
+  groupCounts: () =>
+    buildUrl('/observations/iconic_taxa_species_counts', {
+      place_id: PARAGUAY_ID,
+      quality_grade: 'research',
+    }),
 };
+
+// Convierte la lista de conteos en un objeto fácil de consultar: { Aves: 570, Mammalia: 96, … }.
+export function toGroupCounts(results) {
+  return Object.fromEntries(results.map(({ taxon, count }) => [taxon.name, count]));
+}
 
 // Solo usamos fotos con licencia libre (Creative Commons). Las que tienen
 // "todos los derechos reservados" llegan sin license_code y no se pueden reutilizar.
