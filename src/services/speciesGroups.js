@@ -16,3 +16,8 @@ export const SPECIES_GROUPS = [
 export function findGroupBySlug(slug) {
   return SPECIES_GROUPS.find((group) => group.slug === slug);
 }
+
+// Devuelve el grupo a partir del nombre que usa la API (por ejemplo, "Mammalia").
+export function findGroupByIconicTaxon(iconicTaxon) {
+  return SPECIES_GROUPS.find((group) => group.iconicTaxon === iconicTaxon);
+}

@@ -31,6 +31,7 @@
   --font-size-lg: 1.25rem; /* 20px */
   --font-size-xl: 1.5rem; /* 24px */
   --font-size-2xl: 2rem; /* 32px */
+  --font-size-3xl: clamp(2rem, 5vw, 3rem); /* de 32px a 48px */
   --font-size-display: clamp(3rem, 8vw, 4.5rem); /* de 48px a 72px */
 
   --font-weight-regular: 400;

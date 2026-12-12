@@ -2,15 +2,22 @@ import { Link } from 'react-router-dom';
 import styles from './SpeciesCard.module.css';
 
 function SpeciesCard({ species }) {
-  const { id, commonName, scientificName, photoUrl, observationsCount } = species;
+  const { id, commonName, scientificName, photoUrl, photoCredit, observationsCount } = species;
 
   return (
     <Link to={`/especie/${id}`} className={styles.card}>
       <div className={styles.media}>
+        {/* "title" muestra el crédito de la foto al pasar el mouse por encima. */}
         {photoUrl ? (
-          <img src={photoUrl} alt={commonName} className={styles.photo} loading="lazy" />
+          <img
+            src={photoUrl}
+            alt={commonName}
+            title={photoCredit}
+            className={styles.photo}
+            loading="lazy"
+          />
         ) : (
-          <span className={styles.noPhoto}>Sin foto</span>
+          <span className={styles.noPhoto}>Foto no disponible</span>
         )}
       </div>
       <div className={styles.body}>
