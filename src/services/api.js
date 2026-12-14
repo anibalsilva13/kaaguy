@@ -11,9 +11,9 @@ const PARAGUAY_FILTERS = `place_id=${PARAGUAY_ID}&preferred_place_id=${PARAGUAY_
 
 export const endpoints = {
   // Especies observadas en Paraguay, de la más observada a la menos observada.
-  // Si se indica, filtra por grupo (iconicTaxon) o busca por nombre (query).
-  speciesList: ({ iconicTaxon, query, perPage = 24 } = {}) => {
-    let url = `${BASE_URL}/observations/species_counts?${PARAGUAY_FILTERS}&per_page=${perPage}`;
+  // Si se indica, filtra por grupo (iconicTaxon), busca por nombre (query) o pide otra página (page).
+  speciesList: ({ iconicTaxon, query, page = 1, perPage = 24 } = {}) => {
+    let url = `${BASE_URL}/observations/species_counts?${PARAGUAY_FILTERS}&per_page=${perPage}&page=${page}`;
 
     if (iconicTaxon) {
       url += `&iconic_taxa=${iconicTaxon}`;

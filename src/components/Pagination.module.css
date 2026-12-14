@@ -1,0 +1,23 @@
+/* Fila con «Anterior», el número de página y «Siguiente». */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-12);
+}
+
+.status {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* En pantallas chicas, "Página X de Y" sube a su propia fila y los botones quedan debajo. */
+@media (max-width: 640px) {
+  .status {
+    order: -1;
+    width: 100%;
+    text-align: center;
+  }
+}

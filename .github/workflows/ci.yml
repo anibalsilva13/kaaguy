@@ -1,0 +1,43 @@
+# Revisión automática (CI: integración continua).
+# En cada Pull Request y en cada cambio en main, GitHub prepara una computadora nueva
+# y ejecuta estos pasos. Si alguno falla, el Pull Request muestra una cruz roja;
+# si todos pasan, un check verde.
+name: Revisión del código
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# El robot solo necesita leer el código, nunca modificarlo.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, formato y build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el código del repositorio
+        uses: actions/checkout@v7
+
+      - name: Instalar Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          # Guarda las dependencias descargadas para que las próximas revisiones sean más rápidas.
+          cache: npm
+
+      # npm ci instala exactamente las versiones anotadas en package-lock.json.
+      - name: Instalar las dependencias
+        run: npm ci
+
+      - name: Revisar el código con ESLint
+        run: npm run lint
+
+      - name: Comprobar el formato con Prettier
+        run: npm run format:check
+
+      - name: Generar la versión de producción
+        run: npm run build

@@ -1,12 +1,16 @@
+import { lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout.jsx';
-import Home from '../pages/Home.jsx';
-import Explore from '../pages/Explore.jsx';
-import SpeciesDetail from '../pages/SpeciesDetail.jsx';
-import Notebook from '../pages/Notebook.jsx';
-import Login from '../pages/Login.jsx';
-import NotFound from '../pages/NotFound.jsx';
 import ProtectedRoute from './ProtectedRoute.jsx';
+
+// Carga diferida: cada página se descarga recién cuando alguien la visita.
+// Con import() entre paréntesis, Vite guarda cada página en su propio archivo de JavaScript.
+const Home = lazy(() => import('../pages/Home.jsx'));
+const Explore = lazy(() => import('../pages/Explore.jsx'));
+const SpeciesDetail = lazy(() => import('../pages/SpeciesDetail.jsx'));
+const Notebook = lazy(() => import('../pages/Notebook.jsx'));
+const Login = lazy(() => import('../pages/Login.jsx'));
+const NotFound = lazy(() => import('../pages/NotFound.jsx'));
 
 function AppRoutes() {
   return (
