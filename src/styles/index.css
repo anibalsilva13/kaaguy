@@ -90,6 +90,12 @@ textarea {
   background-color: var(--color-primary-light);
 }
 
+/* Botón desactivado (por ejemplo, «Anterior» en la primera página): se ve tenue y no reacciona al mouse. */
+.button:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
 /* Campo de texto reutilizable: lo usan el buscador y el formulario de ingreso. */
 .input {
   width: 100%;
