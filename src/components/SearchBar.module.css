@@ -4,17 +4,8 @@
   max-width: 560px;
 }
 
+/* El aspecto del campo viene de la clase global "input"; aquí solo su tamaño dentro de la fila. */
 .input {
   flex: 1;
   min-width: 0;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  transition: border-color var(--transition-base);
-}
-
-.input:focus {
-  border-color: var(--color-primary);
 }

@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth.js';
 import styles from './Navbar.module.css';
 
 const NAV_LINKS = [
@@ -11,6 +12,8 @@ const NAV_LINKS = [
 const getLinkClass = ({ isActive }) => (isActive ? `${styles.link} ${styles.active}` : styles.link);
 
 function Navbar() {
+  const { user, logout } = useAuth();
+
   return (
     <header className={styles.header}>
       <nav className={`container ${styles.nav}`} aria-label="Navegación principal">
@@ -30,9 +33,21 @@ function Navbar() {
           ))}
         </ul>
 
-        <Link to="/ingresar" className={styles.loginButton}>
-          Ingresar
-        </Link>
+        {/* Con sesión: saludo y botón "Salir". Sin sesión: enlace para ingresar. */}
+        <div className={styles.session}>
+          {user ? (
+            <>
+              <span className={styles.greeting}>Hola, {user.name}</span>
+              <button type="button" className={styles.sessionButton} onClick={logout}>
+                Salir
+              </button>
+            </>
+          ) : (
+            <Link to="/ingresar" className={styles.sessionButton}>
+              Ingresar
+            </Link>
+          )}
+        </div>
       </nav>
     </header>
   );

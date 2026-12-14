@@ -78,6 +78,22 @@ textarea {
   text-decoration: none;
 }
 
+/* Campo de texto reutilizable: lo usan el buscador y el formulario de ingreso. */
+.input {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-weight: var(--font-weight-regular);
+  transition: border-color var(--transition-base);
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+}
+
 /* Borde visible solo para quien navega con el teclado (accesibilidad). */
 :focus-visible {
   outline: 3px solid var(--color-accent);
