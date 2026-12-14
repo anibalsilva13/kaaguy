@@ -60,11 +60,12 @@ textarea {
   padding-inline: var(--space-6);
 }
 
-/* Botón principal reutilizable: sirve tanto para <button> como para enlaces. */
+/* Botón principal reutilizable: sirve tanto para <button> como para enlaces.
+   El borde es transparente para que mida lo mismo que la variante secundaria. */
 .button {
   display: inline-block;
   padding: var(--space-3) var(--space-6);
-  border: none;
+  border: 1.5px solid transparent;
   border-radius: var(--radius-md);
   background-color: var(--color-primary);
   color: var(--color-surface);
@@ -76,6 +77,17 @@ textarea {
 .button:hover {
   background-color: var(--color-primary-dark);
   text-decoration: none;
+}
+
+/* Variante secundaria: borde verde y sin relleno. Se usa junto a la principal: "button button-secondary". */
+.button-secondary {
+  border-color: var(--color-primary);
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.button-secondary:hover {
+  background-color: var(--color-primary-light);
 }
 
 /* Campo de texto reutilizable: lo usan el buscador y el formulario de ingreso. */

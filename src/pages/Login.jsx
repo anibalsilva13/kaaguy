@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
@@ -8,6 +8,7 @@ import styles from './Login.module.css';
 function Login() {
   usePageTitle('Ingresar');
   const { user, login } = useAuth();
+  const location = useLocation();
 
   // Formulario controlado: el valor de cada campo vive en el estado, como en el buscador.
   const [email, setEmail] = useState('');
@@ -32,10 +33,14 @@ function Login() {
     login(email.trim());
   }
 
+  // Página que se quería ver antes de ingresar (la anota ProtectedRoute o el botón de la ficha).
+  // Si se entró directamente a "Ingresar", vamos a la libreta.
+  const redirectTo = location.state?.from ?? '/mi-libreta';
+
   // Si ya hay una sesión iniciada (por ejemplo, justo después de ingresar),
-  // <Navigate> lleva al usuario a su libreta en lugar de mostrar el formulario.
+  // <Navigate> lleva al usuario a esa página en lugar de mostrar el formulario.
   if (user) {
-    return <Navigate to="/mi-libreta" replace />;
+    return <Navigate to={redirectTo} replace />;
   }
 
   return (

@@ -6,6 +6,7 @@ import SpeciesDetail from '../pages/SpeciesDetail.jsx';
 import Notebook from '../pages/Notebook.jsx';
 import Login from '../pages/Login.jsx';
 import NotFound from '../pages/NotFound.jsx';
+import ProtectedRoute from './ProtectedRoute.jsx';
 
 function AppRoutes() {
   return (
@@ -15,7 +16,15 @@ function AppRoutes() {
         <Route index element={<Home />} />
         <Route path="explorar" element={<Explore />} />
         <Route path="especie/:id" element={<SpeciesDetail />} />
-        <Route path="mi-libreta" element={<Notebook />} />
+        {/* Ruta protegida: "Mi libreta" solo se ve con la sesión iniciada. */}
+        <Route
+          path="mi-libreta"
+          element={
+            <ProtectedRoute>
+              <Notebook />
+            </ProtectedRoute>
+          }
+        />
         <Route path="ingresar" element={<Login />} />
         <Route path="*" element={<NotFound />} />
       </Route>

@@ -80,9 +80,11 @@ export function toSpeciesDetail(taxon) {
   for (const item of taxon.taxon_photos ?? []) {
     const photo = item.photo;
     if (hasFreeLicense(photo)) {
+      // La misma foto en tres tamaños: grande (galería), mediana (tarjetas) y chica (miniaturas).
       photos.push({
         id: photo.id,
         url: photo.large_url,
+        mediumUrl: photo.medium_url,
         thumbnailUrl: photo.small_url,
         credit: photo.attribution,
       });

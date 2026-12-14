@@ -51,6 +51,11 @@
   color: var(--color-text-muted);
 }
 
+/* Zona del botón "Guardar en mi libreta". */
+.actions {
+  margin-top: var(--space-6);
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
