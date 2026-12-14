@@ -1,0 +1,29 @@
+/* Tarjeta del formulario: angosta para que sea cómoda de completar. */
+.form {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 440px;
+  padding: var(--space-8) var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+/* Cada campo: el texto de la etiqueta arriba y el campo abajo. */
+.field {
+  display: grid;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-semibold);
+}
+
+.error {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-error-light);
+  color: var(--color-error);
+}
+
+.note {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}

@@ -2,7 +2,9 @@ import { Link, useParams } from 'react-router-dom';
 import Loader from '../components/Loader.jsx';
 import StatusMessage from '../components/StatusMessage.jsx';
 import PhotoGallery from '../components/PhotoGallery.jsx';
+import { useAuth } from '../hooks/useAuth.js';
 import { useFetch } from '../hooks/useFetch.js';
+import { useNotebook } from '../hooks/useNotebook.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
 import { endpoints, toSpeciesDetail } from '../services/api.js';
 import { findGroupByIconicTaxon } from '../services/speciesGroups.js';
@@ -16,6 +18,10 @@ function SpeciesDetail() {
   // Dos peticiones independientes, cada una con sus propios estados de carga y error.
   const { data, loading, error } = useFetch(endpoints.speciesDetail(id));
   const { data: countData } = useFetch(endpoints.paraguayObservations(id));
+
+  // La sesión y la libreta, para el botón "Guardar en mi libreta".
+  const { user } = useAuth();
+  const { isSaved, addSpecies, removeSpecies } = useNotebook();
 
   const taxon = data?.results?.[0];
   const species = taxon ? toSpeciesDetail(taxon) : null;
@@ -57,6 +63,16 @@ function SpeciesDetail() {
   const group = findGroupByIconicTaxon(species.iconicTaxon);
   const conservationLabel = getConservationLabel(species.conservationStatus);
   const paraguayCount = countData ? countData.total_results.toLocaleString('es-PY') : '…';
+  const saved = isSaved(species.id);
+
+  // Guarda o quita la especie, según si ya estaba en la libreta.
+  function handleNotebookClick() {
+    if (saved) {
+      removeSpecies(species.id);
+    } else {
+      addSpecies(species);
+    }
+  }
 
   return (
     <article>
@@ -80,6 +96,28 @@ function SpeciesDetail() {
 
           <h1 className={styles.title}>{species.commonName}</h1>
           <p className={styles.scientificName}>{species.scientificName}</p>
+
+          {/* Con sesión se puede guardar. Sin sesión, invitamos a ingresar y luego volvemos a esta ficha. */}
+          <div className={styles.actions}>
+            {user ? (
+              <button
+                type="button"
+                className={saved ? 'button button-secondary' : 'button'}
+                onClick={handleNotebookClick}
+              >
+                {saved ? 'Quitar de mi libreta' : 'Guardar en mi libreta'}
+              </button>
+            ) : (
+              <Link
+                to="/ingresar"
+                state={{ from: `/especie/${species.id}` }}
+                replace
+                className="button button-secondary"
+              >
+                Ingresa para guardarla en tu libreta
+              </Link>
+            )}
+          </div>
 
           <dl className={styles.stats}>
             <div>

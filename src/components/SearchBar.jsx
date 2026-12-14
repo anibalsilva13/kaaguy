@@ -17,7 +17,7 @@ function SearchBar({ initialValue = '', onSearch, placeholder = 'Buscar…' }) {
       <input
         type="search"
         aria-label="Buscar especies por nombre"
-        className={styles.input}
+        className={`input ${styles.input}`}
         value={value}
         onChange={(event) => setValue(event.target.value)}
         placeholder={placeholder}

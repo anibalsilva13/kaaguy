@@ -23,9 +23,12 @@ function SpeciesCard({ species }) {
       <div className={styles.body}>
         <h2 className={styles.name}>{commonName}</h2>
         <p className={styles.scientificName}>{scientificName}</p>
-        <p className={styles.meta}>
-          {observationsCount.toLocaleString('es-PY')} registros en Paraguay
-        </p>
+        {/* En Mi libreta no guardamos este número, así que la línea solo aparece si existe. */}
+        {observationsCount > 0 && (
+          <p className={styles.meta}>
+            {observationsCount.toLocaleString('es-PY')} registros en Paraguay
+          </p>
+        )}
       </div>
     </Link>
   );

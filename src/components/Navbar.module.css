@@ -62,29 +62,48 @@
   border-bottom-color: var(--color-primary);
 }
 
-.loginButton {
+/* Zona de la sesión: "margin-left: auto" la empuja al extremo derecho. */
+.session {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
   margin-left: auto;
+}
+
+.greeting {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Sirve tanto para el enlace "Ingresar" como para el botón "Salir". */
+.sessionButton {
   padding: var(--space-2) var(--space-4);
   border: 1.5px solid var(--color-primary);
   border-radius: var(--radius-md);
+  background-color: transparent;
   color: var(--color-primary);
   font-weight: var(--font-weight-semibold);
+  cursor: pointer;
   transition:
     background-color var(--transition-base),
     color var(--transition-base);
 }
 
-.loginButton:hover {
+.sessionButton:hover {
   background-color: var(--color-primary);
   color: var(--color-surface);
   text-decoration: none;
 }
 
-/* En pantallas chicas, los enlaces bajan a una segunda fila. */
+/* En pantallas chicas, los enlaces bajan a una segunda fila y el saludo se oculta para ahorrar espacio. */
 @media (max-width: 640px) {
   .links {
     order: 1;
     width: 100%;
     justify-content: space-between;
+  }
+
+  .greeting {
+    display: none;
   }
 }
