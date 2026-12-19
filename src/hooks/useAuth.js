@@ -1,8 +1,7 @@
-import { useContext } from 'react';
-import { AuthContext } from '../context/AuthContext.js';
+import { createContext, useContext } from 'react';
 
-// Hook propio: da acceso a la sesión desde cualquier componente.
-// Devuelve { user, login, logout }.
+export const AuthContext = createContext(null);
+
 export function useAuth() {
   return useContext(AuthContext);
 }

@@ -12,19 +12,15 @@ import { endpoints, toSpeciesSummary } from '../services/api.js';
 import { findGroupBySlug } from '../services/speciesGroups.js';
 import styles from './Explore.module.css';
 
-// Cantidad de especies por página.
 const SPECIES_PER_PAGE = 24;
 
 function Explore() {
   usePageTitle('Explorar');
 
-  // Los filtros y la página viven en la URL (/explorar?grupo=aves&q=loro&pagina=2):
-  // así se pueden compartir y el botón "Atrás" del navegador funciona.
+  // Con useState, la búsqueda no se podría compartir ni recuperar con el botón «Atrás».
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get('q') ?? '';
   const group = findGroupBySlug(searchParams.get('grupo'));
-
-  // Si la página falta o no es válida (por ejemplo, "?pagina=abc"), usamos la 1.
   const pageNumber = Number(searchParams.get('pagina'));
   const page = pageNumber > 1 ? pageNumber : 1;
 
@@ -37,7 +33,6 @@ function Explore() {
     }),
   );
 
-  // Guarda en la URL el grupo, la búsqueda y la página. Los valores vacíos y la página 1 no se agregan.
   function saveFilters(groupSlug, searchText, newPage = 1) {
     const params = {};
     if (groupSlug) params.grupo = groupSlug;
@@ -46,17 +41,14 @@ function Explore() {
     setSearchParams(params);
   }
 
-  // Al elegir un grupo se conserva la búsqueda y se vuelve a la página 1.
   function handleGroupSelect(slug) {
     saveFilters(slug, query);
   }
 
-  // Al buscar se conserva el grupo y se vuelve a la página 1.
   function handleSearch(text) {
     saveFilters(group?.slug, text);
   }
 
-  // Al cambiar de página se conservan los filtros, y subimos al principio para ver los nuevos resultados.
   function handlePageChange(newPage) {
     saveFilters(group?.slug, query, newPage);
     window.scrollTo(0, 0);
@@ -79,7 +71,6 @@ function Explore() {
 
     const speciesList = data.results.map(toSpeciesSummary);
 
-    // La página de la URL no existe (por ejemplo, "?pagina=999"): ofrecemos volver a la primera.
     if (speciesList.length === 0 && page > 1) {
       return (
         <StatusMessage
@@ -108,7 +99,6 @@ function Explore() {
       );
     }
 
-    // Arma la frase en singular o en plural según el total ("1 especie" o "96 especies").
     const isSingular = data.total_results === 1;
     const total = data.total_results.toLocaleString('es-PY');
     const speciesWord = isSingular ? 'especie' : 'especies';
@@ -116,7 +106,6 @@ function Explore() {
     const queryText = query ? ` que ${isSingular ? 'coincide' : 'coinciden'} con «${query}»` : '';
     const summary = `Encontramos ${total} ${speciesWord}${groupText}${queryText}.`;
 
-    // Math.ceil redondea hacia arriba: 4.340 especies ÷ 24 = 180,8 → 181 páginas.
     const totalPages = Math.ceil(data.total_results / SPECIES_PER_PAGE);
 
     return (
@@ -136,7 +125,7 @@ function Explore() {
       />
 
       <div className={styles.toolbar}>
-        {/* La "key" reinicia el buscador cuando la búsqueda de la URL cambia (por ejemplo, con "Atrás"). */}
+        {/* Sin esta "key", el buscador conservaría el texto anterior al volver con «Atrás». */}
         <SearchBar
           key={query}
           initialValue={query}

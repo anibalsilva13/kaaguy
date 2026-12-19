@@ -4,7 +4,6 @@
   font-weight: var(--font-weight-semibold);
 }
 
-/* Una columna en celulares; dos columnas (galería e información) en pantallas anchas. */
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -51,7 +50,6 @@
   color: var(--color-text-muted);
 }
 
-/* Zona del botón "Guardar en mi libreta". */
 .actions {
   margin-top: var(--space-6);
 }

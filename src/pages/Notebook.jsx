@@ -6,9 +6,9 @@ import { useAuth } from '../hooks/useAuth.js';
 import { useNotebook } from '../hooks/useNotebook.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
 
-// Página privada: ProtectedRoute garantiza que aquí siempre hay una sesión iniciada.
 function Notebook() {
   usePageTitle('Mi libreta');
+  // ProtectedRoute garantiza que aquí "user" nunca es null.
   const { user } = useAuth();
   const { savedSpecies, removeSpecies } = useNotebook();
 

@@ -2,7 +2,6 @@
   margin: 0;
 }
 
-/* Marco cuadrado: la foto se recorta para llenarlo sin deformarse. */
 .frame {
   overflow: hidden;
   aspect-ratio: 1 / 1;

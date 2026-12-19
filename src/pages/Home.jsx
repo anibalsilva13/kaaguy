@@ -10,16 +10,14 @@ import { SPECIES_GROUPS } from '../services/speciesGroups.js';
 import { getConservationLabel } from '../services/conservationStatus.js';
 import styles from './Home.module.css';
 
-// El jaguar (yaguareté) es la especie que presentamos en la portada.
-const EMBLEMATIC_SPECIES_ID = 41970;
+const JAGUAR_ID = 41970;
 
 function Home() {
   usePageTitle();
   const navigate = useNavigate();
 
-  // Tres peticiones independientes: cada sección se muestra apenas llegan sus datos.
   const featured = useFetch(endpoints.speciesList({ perPage: 8 }));
-  const emblem = useFetch(endpoints.speciesDetail(EMBLEMATIC_SPECIES_ID));
+  const emblem = useFetch(endpoints.speciesDetail(JAGUAR_ID));
   const counts = useFetch(endpoints.groupCounts());
 
   const emblemTaxon = emblem.data?.results?.[0];
@@ -27,13 +25,11 @@ function Home() {
   const emblemPhoto = emblemSpecies?.photos[0];
   const totalSpecies = featured.data?.total_results;
 
-  // Busca en la respuesta de la API cuántas especies tiene un grupo (por ejemplo, "Aves").
   function getGroupCount(iconicTaxon) {
     const result = counts.data?.results.find((item) => item.taxon.name === iconicTaxon);
-    return result ? result.count : null;
+    return result?.count;
   }
 
-  // Al buscar desde la portada, lleva a Explorar con la búsqueda en la URL.
   function handleSearch(text) {
     navigate(text ? `/explorar?q=${encodeURIComponent(text)}` : '/explorar');
   }

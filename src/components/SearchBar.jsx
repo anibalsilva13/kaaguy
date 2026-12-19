@@ -1,19 +1,16 @@
 import { useState } from 'react';
 import styles from './SearchBar.module.css';
 
-// Buscador controlado: el texto del campo vive en el estado del componente.
-function SearchBar({ initialValue = '', onSearch, placeholder = 'Buscar…' }) {
+function SearchBar({ initialValue = '', placeholder, onSearch }) {
   const [value, setValue] = useState(initialValue);
 
   function handleSubmit(event) {
-    // Evita que el formulario recargue la página, que es lo que haría el navegador por defecto.
     event.preventDefault();
     onSearch(value.trim());
   }
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      {/* aria-label le dice a los lectores de pantalla para qué sirve el campo. */}
       <input
         type="search"
         aria-label="Buscar especies por nombre"

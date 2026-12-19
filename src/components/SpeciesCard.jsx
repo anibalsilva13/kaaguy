@@ -7,7 +7,6 @@ function SpeciesCard({ species }) {
   return (
     <Link to={`/especie/${id}`} className={styles.card}>
       <div className={styles.media}>
-        {/* "title" muestra el crédito de la foto al pasar el mouse por encima. */}
         {photoUrl ? (
           <img
             src={photoUrl}
@@ -23,7 +22,7 @@ function SpeciesCard({ species }) {
       <div className={styles.body}>
         <h2 className={styles.name}>{commonName}</h2>
         <p className={styles.scientificName}>{scientificName}</p>
-        {/* En Mi libreta no guardamos este número, así que la línea solo aparece si existe. */}
+        {/* Las especies guardadas en Mi libreta no tienen este dato. */}
         {observationsCount > 0 && (
           <p className={styles.meta}>
             {observationsCount.toLocaleString('es-PY')} registros en Paraguay

@@ -1,4 +1,3 @@
-/* Portada: una columna en celulares; texto y foto lado a lado en pantallas anchas. */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -41,7 +40,6 @@
   color: var(--color-text-muted);
 }
 
-/* Foto de la especie emblemática con una tarjeta superpuesta. */
 .emblem {
   margin: 0;
 }
@@ -90,7 +88,6 @@
   color: var(--color-text-muted);
 }
 
-/* Secciones de la portada */
 .section {
   padding-block: var(--space-8);
 }
@@ -118,14 +115,26 @@
   white-space: nowrap;
 }
 
-/* Grilla de grupos: tantas columnas de al menos 140px como entren (dos en celulares). */
+/* Son 8 grupos: con 1, 2 o 4 columnas no quedan filas incompletas. */
 .groups {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+@media (min-width: 360px) {
+  .groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .groups {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .groupLink {

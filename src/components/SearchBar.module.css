@@ -4,7 +4,6 @@
   max-width: 560px;
 }
 
-/* El aspecto del campo viene de la clase global "input"; aquí solo su tamaño dentro de la fila. */
 .input {
   flex: 1;
   min-width: 0;

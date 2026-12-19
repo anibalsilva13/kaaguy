@@ -22,7 +22,6 @@
   border-color: var(--color-primary);
 }
 
-/* Grupo elegido: botón relleno con el color principal. */
 .selected {
   border-color: var(--color-primary);
   background-color: var(--color-primary);

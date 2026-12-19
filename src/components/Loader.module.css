@@ -7,7 +7,6 @@
   color: var(--color-text-muted);
 }
 
-/* Un círculo con un borde de color distinto que gira. */
 .spinner {
   width: 40px;
   height: 40px;
@@ -23,7 +22,6 @@
   }
 }
 
-/* Si la persona pidió menos animaciones en su sistema, el giro es más lento. */
 @media (prefers-reduced-motion: reduce) {
   .spinner {
     animation-duration: 2.4s;
