@@ -1,2 +1,2 @@
-# Store text files with LF line endings in the repository and in every working copy.
+# Sin esta regla, Git en Windows cambia el fin de línea y Prettier marca error en todos los archivos.
 * text=auto eol=lf
