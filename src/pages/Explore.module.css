@@ -1,7 +1,6 @@
-/* minmax(0, 1fr) permite que la columna se achique en pantallas chicas.
-   Sin esto, el buscador no baja de su ancho natural y se sale por la derecha. */
 .toolbar {
   display: grid;
+  /* Con "1fr" a secas, el buscador se sale de la pantalla en los celulares. */
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   margin-bottom: var(--space-8);

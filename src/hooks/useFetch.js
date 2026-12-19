@@ -1,15 +1,12 @@
 import { useEffect, useState } from 'react';
 
-// Hook propio: pide datos a una URL y devuelve el resultado junto con los estados de carga y error.
-// Se basa en el ejemplo de la clase, con una corrección: el error se reinicia en cada petición.
 export function useFetch(url) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Si la URL cambia o el componente desaparece antes de que llegue la respuesta,
-    // esta bandera evita guardar datos que ya no sirven.
+    // Una respuesta lenta puede llegar cuando la URL ya cambió.
     let ignore = false;
 
     async function fetchData() {
@@ -32,7 +29,6 @@ export function useFetch(url) {
 
     fetchData();
 
-    // Función de limpieza: React la ejecuta antes de la siguiente petición o al salir de la página.
     return () => {
       ignore = true;
     };

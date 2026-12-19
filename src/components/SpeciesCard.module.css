@@ -1,4 +1,3 @@
-/* "flex: 1" estira la tarjeta hasta el alto de su fila: así todas las de una fila miden lo mismo. */
 .card {
   flex: 1;
   display: flex;
@@ -19,7 +18,6 @@
   text-decoration: none;
 }
 
-/* La caja de la foto mantiene la proporción 4:3 aunque la imagen sea vertical. */
 .media {
   position: relative;
   aspect-ratio: 4 / 3;

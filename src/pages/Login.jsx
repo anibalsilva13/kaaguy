@@ -10,16 +10,13 @@ function Login() {
   const { user, login } = useAuth();
   const location = useLocation();
 
-  // Formulario controlado: el valor de cada campo vive en el estado, como en el buscador.
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
   function handleSubmit(event) {
-    // Evita que el formulario recargue la página.
     event.preventDefault();
 
-    // Validación sencilla: si algo está mal, mostramos el error y no seguimos.
     if (!email.includes('@')) {
       setError('Escribe un correo válido, por ejemplo: ana@correo.com');
       return;
@@ -33,14 +30,8 @@ function Login() {
     login(email.trim());
   }
 
-  // Página que se quería ver antes de ingresar (la anota ProtectedRoute o el botón de la ficha).
-  // Si se entró directamente a "Ingresar", vamos a la libreta.
-  const redirectTo = location.state?.from ?? '/mi-libreta';
-
-  // Si ya hay una sesión iniciada (por ejemplo, justo después de ingresar),
-  // <Navigate> lleva al usuario a esa página en lugar de mostrar el formulario.
   if (user) {
-    return <Navigate to={redirectTo} replace />;
+    return <Navigate to={location.state?.from ?? '/mi-libreta'} replace />;
   }
 
   return (
@@ -50,9 +41,7 @@ function Login() {
         description="Inicia sesión para guardar especies en tu libreta."
       />
 
-      {/* noValidate apaga los avisos automáticos del navegador: mostramos los nuestros. */}
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
-        {/* Al poner el campo dentro de su etiqueta, quedan unidos: un clic en el texto activa el campo. */}
         <label className={styles.field}>
           Correo electrónico
           <input

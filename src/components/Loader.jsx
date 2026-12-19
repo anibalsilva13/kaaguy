@@ -1,7 +1,6 @@
 import styles from './Loader.module.css';
 
-// Indicador de carga. role="status" hace que los lectores de pantalla anuncien el mensaje.
-function Loader({ message = 'Cargando…' }) {
+function Loader({ message }) {
   return (
     <div className={styles.loader} role="status">
       <span className={styles.spinner} aria-hidden="true" />

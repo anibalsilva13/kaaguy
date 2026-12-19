@@ -1,8 +1,6 @@
 import SpeciesCard from './SpeciesCard.jsx';
 import styles from './SpeciesGrid.module.css';
 
-// Grilla de tarjetas de especies. La comparten Inicio, Explorar y Mi libreta.
-// Si recibe "onRemove", agrega debajo de cada tarjeta un botón para quitarla (lo usa Mi libreta).
 function SpeciesGrid({ speciesList, onRemove }) {
   return (
     <ul className={styles.grid}>

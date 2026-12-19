@@ -12,21 +12,15 @@ import { getConservationLabel } from '../services/conservationStatus.js';
 import styles from './SpeciesDetail.module.css';
 
 function SpeciesDetail() {
-  // useParams lee la parte variable de la URL: en /especie/41970, id vale "41970".
   const { id } = useParams();
-
-  // Dos peticiones independientes, cada una con sus propios estados de carga y error.
   const { data, loading, error } = useFetch(endpoints.speciesDetail(id));
   const { data: countData } = useFetch(endpoints.paraguayObservations(id));
-
-  // La sesión y la libreta, para el botón "Guardar en mi libreta".
   const { user } = useAuth();
   const { isSaved, addSpecies, removeSpecies } = useNotebook();
 
   const taxon = data?.results?.[0];
   const species = taxon ? toSpeciesDetail(taxon) : null;
 
-  // Los hooks siempre se llaman antes de cualquier "return" (es una regla de React).
   usePageTitle(species?.commonName);
 
   if (loading) {
@@ -65,7 +59,6 @@ function SpeciesDetail() {
   const paraguayCount = countData ? countData.total_results.toLocaleString('es-PY') : '…';
   const saved = isSaved(species.id);
 
-  // Guarda o quita la especie, según si ya estaba en la libreta.
   function handleNotebookClick() {
     if (saved) {
       removeSpecies(species.id);
@@ -81,7 +74,7 @@ function SpeciesDetail() {
       </Link>
 
       <div className={styles.layout}>
-        {/* La "key" reinicia la galería al pasar a otra especie, para empezar por la primera foto. */}
+        {/* Sin esta "key", la galería conservaría la posición elegida en la especie anterior. */}
         <PhotoGallery key={species.id} photos={species.photos} altText={species.commonName} />
 
         <div>
@@ -97,7 +90,6 @@ function SpeciesDetail() {
           <h1 className={styles.title}>{species.commonName}</h1>
           <p className={styles.scientificName}>{species.scientificName}</p>
 
-          {/* Con sesión se puede guardar. Sin sesión, invitamos a ingresar y luego volvemos a esta ficha. */}
           <div className={styles.actions}>
             {user ? (
               <button

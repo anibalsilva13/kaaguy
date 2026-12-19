@@ -1,7 +1,6 @@
 import { SPECIES_GROUPS } from '../services/speciesGroups.js';
 import styles from './GroupFilter.module.css';
 
-// Botones para filtrar por grupo. Un "selectedSlug" vacío significa "Todos".
 function GroupFilter({ selectedSlug, onSelect }) {
   const options = [{ slug: '', label: 'Todos' }, ...SPECIES_GROUPS];
 
@@ -12,7 +11,7 @@ function GroupFilter({ selectedSlug, onSelect }) {
 
         return (
           <button
-            key={option.slug || 'todos'}
+            key={option.slug}
             type="button"
             className={`${styles.chip} ${isSelected ? styles.selected : ''}`}
             aria-pressed={isSelected}

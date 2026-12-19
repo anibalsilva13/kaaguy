@@ -3,9 +3,7 @@ import styles from './PhotoGallery.module.css';
 
 const MAX_THUMBNAILS = 6;
 
-// Galería: una foto grande con su crédito y miniaturas para elegir otra.
 function PhotoGallery({ photos, altText }) {
-  // Posición de la foto que se muestra en grande.
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   if (photos.length === 0) {
@@ -20,7 +18,7 @@ function PhotoGallery({ photos, altText }) {
         <div className={styles.frame}>
           <img src={selectedPhoto.url} alt={altText} className={styles.mainPhoto} />
         </div>
-        {/* El crédito es obligatorio en las licencias Creative Commons. */}
+        {/* Las licencias Creative Commons obligan a mostrar el crédito. */}
         <figcaption className={styles.credit}>Foto: {selectedPhoto.credit}</figcaption>
       </figure>
 

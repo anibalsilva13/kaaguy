@@ -10,10 +10,8 @@ function MainLayout() {
     <div className={styles.layout}>
       <Navbar />
       <main className={`container ${styles.main}`}>
-        {/* Suspense muestra el Loader mientras se descarga la página (carga diferida).
-            El Navbar y el Footer quedan afuera, así siguen visibles mientras tanto. */}
+        {/* Si Suspense rodeara todo el layout, el menú y el pie desaparecerían en cada carga. */}
         <Suspense fallback={<Loader message="Cargando la página…" />}>
-          {/* Aquí React Router muestra la página que corresponde a la URL actual. */}
           <Outlet />
         </Suspense>
       </main>
